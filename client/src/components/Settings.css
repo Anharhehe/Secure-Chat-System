@@ -1,0 +1,242 @@
+.settings-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px 20px;
+  transition: background 0.3s ease;
+}
+
+:root[data-theme='dark'] .settings-container {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.settings-header {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  position: relative;
+}
+
+.btn-back {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 16px;
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-4px);
+}
+
+.settings-header h1 {
+  color: white;
+  font-size: 32px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.settings-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.settings-section {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+:root[data-theme='dark'] .settings-section {
+  background: #2a2a2a;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.settings-section h2 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 12px;
+}
+
+:root[data-theme='dark'] .settings-section h2 {
+  color: white;
+  border-bottom-color: #667eea;
+}
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+:root[data-theme='dark'] .settings-item {
+  border-bottom-color: #444;
+}
+
+.settings-item:last-child {
+  border-bottom: none;
+}
+
+.settings-item-info h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+:root[data-theme='dark'] .settings-item-info h3 {
+  color: white;
+}
+
+.settings-item-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #999;
+}
+
+:root[data-theme='dark'] .settings-item-info p {
+  color: #aaa;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 120px;
+  height: 40px;
+}
+
+.toggle-checkbox {
+  display: none;
+}
+
+.toggle-label {
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid #ddd;
+  border-radius: 20px;
+  background: #f0f0f0;
+  transition: all 0.3s ease;
+  height: 100%;
+  position: relative;
+}
+
+:root[data-theme='dark'] .toggle-label {
+  background: #444;
+  border-color: #555;
+}
+
+.toggle-checkbox:checked + .toggle-label {
+  background: #667eea;
+  border-color: #667eea;
+}
+
+.toggle-inner {
+  display: block;
+  width: 200%;
+  margin-left: 0;
+  transition: margin 0.3s ease;
+}
+
+.toggle-checkbox:checked + .toggle-label .toggle-inner {
+  margin-left: -100%;
+}
+
+.toggle-switch-label {
+  float: left;
+  width: 50%;
+  height: 100%;
+  line-height: 40px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 12px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.toggle-checkbox:checked + .toggle-label .toggle-switch-label {
+  color: white;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+:root[data-theme='dark'] .status-badge.active {
+  background: #1e3a1f;
+  color: #86efac;
+}
+
+/* Buttons */
+.btn-secondary {
+  padding: 8px 16px;
+  background: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+:root[data-theme='dark'] .btn-secondary {
+  background: #444;
+  color: white;
+  border-color: #555;
+}
+
+.btn-secondary:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+:root[data-theme='dark'] .btn-secondary:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+/* User Information Display */
+.user-value {
+  margin: 0 !important;
+  font-size: 14px !important;
+  color: #667eea !important;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  word-break: break-all;
+}
+
+:root[data-theme='dark'] .user-value {
+  color: #7c9eff !important;
+}
+
+.user-id {
+  font-size: 12px !important;
+  letter-spacing: 0.5px;
+}

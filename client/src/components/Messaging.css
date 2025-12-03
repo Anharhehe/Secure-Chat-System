@@ -1,0 +1,124 @@
+.messaging-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-secondary);
+  transition: background 0.3s ease;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+/* Connection / Error banners */
+.connection-banner, .error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  flex-shrink: 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+.connection-banner {
+  background: #fef3c7;
+  color: #92400e;
+  border-bottom: 1px solid #fcd34d;
+}
+
+.connection-banner.connected {
+  background: #dcfce7;
+  color: #166534;
+  border-bottom-color: #86efac;
+}
+
+.error-banner {
+  background: #fee2e2;
+  color: #991b1b;
+  border-bottom: 1px solid #fecaca;
+  justify-content: space-between;
+}
+
+.error-banner button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-indicator.online {
+  background: #4ade80;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.offline {
+  background: #fbbf24;
+}
+
+/* Messaging layout */
+.messaging-layout {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.messaging-sidebar {
+  width: 50%;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 2px solid var(--border-color);
+  background: var(--card-bg);
+  transition: all 0.3s ease;
+}
+
+.messaging-main {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto; /* critical */
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  transition: background 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .messaging-layout {
+    flex-direction: column;
+  }
+  .messaging-sidebar {
+    width: 100%;
+    height: 200px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .messaging-main {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .messaging-sidebar { display: none; }
+  .messaging-layout { flex-direction: column; }
+  .messaging-main { flex: 1; }
+}
